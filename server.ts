@@ -681,7 +681,7 @@ async function startServer() {
     .catch((err) => console.error("Password migration failed:", err));
 
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Behind a proxy (Cloud Run, Vercel, Render...) set TRUST_PROXY=1 so req.ip is
   // each visitor's address and the reset limits below count people separately.
